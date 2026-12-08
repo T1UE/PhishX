@@ -7,8 +7,7 @@ import threading
 import time
 
 # app = Flask(__name__)
-app = Flask(__name__, static_folder=".", static_url_path="")
-
+app = Flask(__name__)
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -22,15 +21,26 @@ def home():
         print(f"Username: {username}")
         print(f"Password: {password}")
         print("====================================\n")
-        with open("users.txt", "a") as file:
-            file.write("Username : ", password)
-            file.write("password : ", username)
-            file.write("\n---------------------------")
+
+        return render_template("processing.html")
+
+    return render_template("index.html")
 
 
-        return render_template("index.html", success=True)
+@app.route("/process")
+def process():
 
-    return render_template("index.html", success=False)
+    print("\n[!] Waiting for terminal input...")
+
+    choice = input("Continue? (yes/no): ").lower().strip()
+
+    if choice == "":
+        print("[+] Opening next page")
+        return render_template("ask_otp.html")
+
+    print("[!] Process discontinued")
+    return render_template("processing.html")
+
 
 
 if __name__ == "__main__":

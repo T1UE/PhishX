@@ -1,13 +1,202 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="refresh" content="5;url=/process">
+<title>Processing</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b10;
+    color: #d1d5db;
+    font-family: Consolas, monospace;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 540px;
+    background: #0e131b;
+    border: 1px solid #202b38;
+    border-radius: 10px;
+    padding: 26px;
+}
+
+h3 {
+    font-size: 17px;
+    color: #e5e7eb;
+    margin-bottom: 9px;
+}
+
+.subtitle {
+    color: #77869a;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+.blocks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.block {
+    height: 42px;
+    border: 1px solid #273343;
+    border-radius: 5px;
+    background: #151d29;
+    transition: background .3s, border-color .3s;
+}
+
+.block.done {
+    background: #123322;
+    border-color: #23834d;
+}
+
+.block.active {
+    background: #332a13;
+    border-color: #b88a2b;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0 10px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.bar {
+    height: 5px;
+    background: #202b38;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background: #22c55e;
+    transition: width .3s;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+@media(max-width: 400px) {
+    .container { padding: 18px; }
+    .blocks { gap: 8px; }
+    .block { height: 34px; }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>Processing...</h1>
-    
+<div class="container">
+
+    <h3>Working on your request...</h3>
+    <p class="subtitle">Please wait while we process your request.</p>
+
+    <div class="blocks" id="blocks"></div>
+
+    <div class="progress-info">
+        <span>PROGRESS</span>
+        <span id="percent">0%</span>
+    </div>
+
+    <div class="bar">
+        <div class="fill" id="fill"></div>
+    </div>
+
+    <div class="footer">
+        <span id="status">Processing...</span>
+        <span id="timer">00:00</span>
+    </div>
+
+</div>
+
+<script>
+
+const totalBlocks = 16;
+const blocksContainer = document.getElementById("blocks");
+
+let completed = 0;
+let startTime = Date.now();
+
+const blocks = [];
+
+for (let i = 0; i < totalBlocks; i++) {
+    const block = document.createElement("div");
+    block.className = "block";
+    blocksContainer.appendChild(block);
+    blocks.push(block);
+}
+
+function updateProgress() {
+
+    completed++;
+
+    blocks[completed - 1].classList.remove("active");
+    blocks[completed - 1].classList.add("done");
+
+    const percent = Math.round(
+        (completed / totalBlocks) * 100
+    );
+
+    document.getElementById("percent").textContent =
+        percent + "%";
+
+    document.getElementById("fill").style.width =
+        percent + "%";
+
+    if (completed >= totalBlocks) {
+        document.getElementById("status").textContent =
+            "Completed";
+        return;
+    }
+
+    blocks[completed].classList.add("active");
+
+    // Random speed for the next block
+    const delay = Math.floor(Math.random() * 1200) + 250;
+
+    setTimeout(updateProgress, delay);
+}
+
+function updateTimer() {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+
+    const m = String(Math.floor(elapsed / 60)).padStart(2, "0");
+    const s = String(elapsed % 60).padStart(2, "0");
+
+    document.getElementById("timer").textContent = `${m}:${s}`;
+}
+
+blocks[0].classList.add("active");
+
+updateProgress();
+
+setInterval(updateTimer, 1000);
+
+</script>
+
 </body>
 </html>
+
