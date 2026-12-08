@@ -140,6 +140,7 @@ def verify():
     return render_template("ask_otp.html")
 
 if __name__ == "__main__":
+    subprocess.run(["clear"])
     style()
     ngrok = subprocess.Popen(
     ["ngrok", "http", "5001"],
