@@ -53,11 +53,13 @@ From deceptive interface design to the psychology of online trust, iG-Phish aims
 git clone https://github.com/T1UE/iG-Phish.git
 ```
 
+### 2. Enter the Project Directory
+
 ```bash
 cd iG-Phish
 ```
 
-### 2. Install Python Dependencies
+### 3. Install Python Dependencies
 
 ```bash
 pip install rich requests flask
@@ -65,11 +67,9 @@ pip install rich requests flask
 
 ## 🌐 ngrok Setup (Termux)
 
-ngrok can be used for networking experiments involving applications you own or are authorized to test.
+ngrok can be used for authorized networking experiments involving applications you own.
 
 ### 1. Install ngrok
-
-Run this command in Termux:
 
 ```bash
 pkg install wget -y && wget -q https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-arm64.tgz && tar -xzf ngrok-v3-stable-linux-arm64.tgz && chmod +x ngrok && mv ngrok $PREFIX/bin/
@@ -81,7 +81,19 @@ pkg install wget -y && wget -q https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-sta
 ngrok version
 ```
 
-**Note:** The supplied download is for Linux ARM64 environments.
+### 3. Authentication
+
+ngrok requires an account-specific authentication token for authenticated tunnel sessions.
+
+1. Create an account on the official ngrok website.
+2. Open your ngrok dashboard.
+3. Locate your authentication token.
+4. Follow the official ngrok authentication instructions.
+5. Keep your token private and never upload it to GitHub.
+
+Official documentation: https://ngrok.com/docs/
+
+**Security reminder:** Never share your authentication token or commit it to a public repository.
 
 ## 🚀 Getting Started
 
@@ -91,7 +103,7 @@ After installing the dependencies, start the educational application:
 python app.py
 ```
 
-Keep demonstrations within a controlled environment using synthetic data. Do not expose credential-collection interfaces publicly.
+Use a controlled local environment and synthetic demonstration data.
 
 ## 🔬 Educational Objectives
 
