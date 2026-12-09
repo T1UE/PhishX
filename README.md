@@ -134,7 +134,7 @@ This project is not affiliated with, endorsed by, or associated with Instagram o
 
 ## 👨‍💻 Author
 
-**Basant Mahato**
+**Basant**
 
 - GitHub: [@T1UE](https://github.com/T1UE)
 - YouTube: [@T1UE](https://youtube.com/@t1uex)
