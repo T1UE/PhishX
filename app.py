@@ -153,9 +153,9 @@ def verify():
     
     return render_template("ask_otp.html")
 
-@app.before_request
-def user_connected():
-    print(f"[bold red][+] [bold white]Target interacted with the link!")
+# @app.before_request
+# def user_connected():
+#     print(f"[bold red][+] [bold white]Target interacted with the link!")
 
 if __name__ == "__main__":
     subprocess.run(["clear"])
