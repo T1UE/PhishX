@@ -75,21 +75,10 @@ import requests
 import logging
 import subprocess
 from flask import Flask, request, render_template
-import threading
-from flask import session
+# import threading
 import time
 
-# from threading import Thread
-# from queue import Queue
-
-# input_queue = Queue()
-
-# def terminal_input():
-#     value = input("Enter value: ")
-#     input_queue.put(value)
-
 app = Flask(__name__)
-# app.secret_key = "some-random-secret"
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -169,7 +158,6 @@ def user_connected():
     print(f"[bold red][+] [bold white]Target interacted with the link!")
 
 if __name__ == "__main__":
-    from waitress import serve
     subprocess.run(["clear"])
     style()
     ngrok = subprocess.Popen(
@@ -189,5 +177,4 @@ if __name__ == "__main__":
             break
     log = logging.getLogger("werkzeug")
     log.setLevel(logging.ERROR)
-    # app.run(host="0.0.0.0", port=int(port))
-    serve(app, host="127.0.0.1", port=int(port))
+    app.run(host="127.0.0.1", port=int(port))
